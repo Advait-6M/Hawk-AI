@@ -1,7 +1,26 @@
-# Hawk-AI: Technical Portfolio Piece
-## Solving the "Clean Data" Problem for Audio AI
+# Hawk-AI — Bioacoustic Sound Event Detection
 
-> **A Modular Research-to-Production Pipeline for Standardizing High-Noise Field Recordings**
+**Audio ML pipeline that turns noisy field recordings into a trained detection model: 94.0% accuracy in a 2.51 MB edge-deployable model.**
+
+Built independently by [Advait Mandokhot](https://github.com/Advait-6M) (MSc Artificial Intelligence) on raw field recordings provided through a university research collaboration. All signal processing, segmentation, model architecture, training and evaluation work is my own; the dataset was provided by the project supervisor.
+
+## Results
+
+| Metric | Value |
+|---|---|
+| Detection accuracy | **94.0%** |
+| Model size | **2.51 MB** (edge-deployable) |
+| Training data | ~4,000 labelled segments from raw field recordings |
+| Approach | 3-stage DSP conditioning → adaptive SNR segmentation → dual-path CNN |
+
+## What this project demonstrates
+
+- **Audio DSP**: STFT tonal removal, two-pass spectral gating, Butterworth high-pass filtering
+- **Data engineering for ML**: adaptive hysteresis segmentation that estimates the noise floor per recording, so no manual threshold tuning across environments
+- **Deep learning**: dual-path CNN (log-mel spectrogram + MFCC/chroma/tonnetz/spectral-contrast/ZCR feature stack), trained from scratch in TensorFlow/Keras
+- **Edge ML**: compact 2.51 MB model suitable for on-device deployment
+
+**Stack:** Python · TensorFlow/Keras · librosa · SciPy · NumPy
 
 ---
 
